@@ -1,0 +1,14 @@
+from dataclasses import dataclass, field
+
+from pygame.math import Vector2
+
+from platformer.config.physics import TERMINAL_VELOCITY
+from platformer.config.player import PLAYER_SIZE
+
+
+@dataclass
+class Player:
+    position: Vector2
+    velocity: Vector2 = field(default_factory=Vector2)
+    size: tuple[float, float] = PLAYER_SIZE
+    max_fall_speed: float = TERMINAL_VELOCITY
