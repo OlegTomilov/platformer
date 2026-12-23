@@ -13,6 +13,9 @@ class PhysicsBody(Collidable, Protocol):
     velocity: Vector2
     max_fall_speed: float
 
+class Jumpable(PhysicsBody, Protocol):
+    jump_force: float
+
 def overlaps(
         a_pos: Vector2, a_size: tuple[float, float],
         b_pos: Vector2, b_size: tuple[float, float]

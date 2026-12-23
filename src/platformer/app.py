@@ -4,7 +4,8 @@ from pygame.math import Vector2
 from platformer.config.display import FPS, SCREEN_HEIGHT, SCREEN_TITLE, SCREEN_WIDTH
 from platformer.model.platform import Platform
 from platformer.model.player import Player
-from platformer.systems.physics import step_physics
+from platformer.systems.input import build_intent
+from platformer.systems.player import update_player
 from platformer.view.renderer import draw_platform, draw_player
 
 
@@ -20,14 +21,15 @@ def main() -> None:
     running = True
     while running:
         dt = clock.tick(FPS) / 1000.0
-
-        for event in pygame.event.get():
+        events = pygame.event.get()
+        intent = build_intent(events)
+        for event in events:
             if event.type == pygame.QUIT:
                 running = False
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 running = False
 
-        step_physics(player, [platform], dt)
+        update_player(player, [platform], dt, intent)
 
         screen.fill((0, 0, 0))
         draw_platform(screen, platform)
