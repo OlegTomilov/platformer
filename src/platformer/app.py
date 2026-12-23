@@ -4,7 +4,7 @@ from pygame.math import Vector2
 from platformer.config.display import FPS, SCREEN_HEIGHT, SCREEN_TITLE, SCREEN_WIDTH
 from platformer.model.platform import Platform
 from platformer.model.player import Player
-from platformer.systems.physics import apply_gravity, apply_velocity
+from platformer.systems.physics import step_physics
 from platformer.view.renderer import draw_platform, draw_player
 
 
@@ -15,8 +15,8 @@ def main() -> None:
 
     pygame.display.set_caption(SCREEN_TITLE)
     clock = pygame.time.Clock()
-    player = Player(position=Vector2(SCREEN_WIDTH/2, 0))
-    platform = Platform(position=Vector2(SCREEN_WIDTH/4, SCREEN_HEIGHT*0.75))
+    player = Player(position=Vector2(SCREEN_WIDTH/2, -5))
+    platform = Platform(position=Vector2(SCREEN_WIDTH/2, SCREEN_HEIGHT*0.75))
     running = True
     while running:
         dt = clock.tick(FPS) / 1000.0
@@ -27,8 +27,7 @@ def main() -> None:
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 running = False
 
-        apply_gravity(player, dt)
-        apply_velocity(player, dt)
+        step_physics(player, [platform], dt)
 
         screen.fill((0, 0, 0))
         draw_platform(screen, platform)

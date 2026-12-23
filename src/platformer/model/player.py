@@ -12,3 +12,4 @@ class Player:
     velocity: Vector2 = field(default_factory=Vector2)
     size: tuple[float, float] = PLAYER_SIZE
     max_fall_speed: float = TERMINAL_VELOCITY
+    is_grounded: bool = False
