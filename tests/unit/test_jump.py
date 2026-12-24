@@ -1,14 +1,8 @@
 import pytest
-from pygame.math import Vector2
 
 from platformer.config.player import JUMP_FORCE
-from platformer.model.player import Player
 from platformer.systems.physics import apply_jump
 
-
-@pytest.fixture
-def player():
-    return Player(position=Vector2(0, 0))
 
 def test_jump_when_grounded(player):
     player.is_grounded = True

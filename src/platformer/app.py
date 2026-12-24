@@ -18,6 +18,7 @@ def main() -> None:
     clock = pygame.time.Clock()
     player = Player(position=Vector2(SCREEN_WIDTH/2, -5))
     platform = Platform(position=Vector2(SCREEN_WIDTH/2, SCREEN_HEIGHT*0.75))
+    wall = Platform(position=Vector2(SCREEN_WIDTH - 100, SCREEN_HEIGHT * 0.5), size = (40.0, 200.0))
     running = True
     while running:
         dt = clock.tick(FPS) / 1000.0
@@ -29,10 +30,11 @@ def main() -> None:
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                 running = False
 
-        update_player(player, [platform], dt, intent)
+        update_player(player, [platform, wall], dt, intent)
 
         screen.fill((0, 0, 0))
         draw_platform(screen, platform)
+        draw_platform(screen, wall)
         draw_player(screen, player)
         pygame.display.flip()
 

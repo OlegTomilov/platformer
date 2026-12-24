@@ -16,6 +16,10 @@ class PhysicsBody(Collidable, Protocol):
 class Jumpable(PhysicsBody, Protocol):
     jump_force: float
 
+class HorizontalBody(PhysicsBody, Protocol):
+    speed: float
+
+
 def overlaps(
         a_pos: Vector2, a_size: tuple[float, float],
         b_pos: Vector2, b_size: tuple[float, float]
@@ -37,4 +41,18 @@ def resolve_vertical(entity: PhysicsBody, solids: Sequence[Collidable]) -> None:
             entity.position.y = solid.position.y - entity.size[1]
             entity.velocity.y = 0.0
             entity.is_grounded = True
+            return
+
+def resolve_horizontal(entity: PhysicsBody, solids: Sequence[Collidable]) -> None:
+    if entity.velocity.x == 0:
+        return
+
+    for solid in solids:
+        if overlaps(entity.position, entity.size, solid.position, solid.size):
+            if entity.velocity.x > 0:
+                entity.position.x = solid.position.x - entity.size[0]
+            elif entity.velocity.x < 0:
+                entity.position.x = solid.position.x + solid.size[0]
+
+            entity.velocity.x = 0.0
             return

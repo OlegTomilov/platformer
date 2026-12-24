@@ -2,18 +2,8 @@ import pytest
 from pygame.math import Vector2
 
 from platformer.config.player import PLAYER_SIZE
-from platformer.model.platform import Platform
-from platformer.model.player import Player
 from platformer.systems.collision import overlaps, resolve_vertical
 
-
-@pytest.fixture
-def player():
-    return Player(position=Vector2(0, 0))
-
-@pytest.fixture
-def platform():
-    return Platform(position=Vector2(0, 0))
 
 def test_falls_on_platform(player, platform):
     player.position = Vector2(100, 190)

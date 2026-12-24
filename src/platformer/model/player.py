@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from pygame.math import Vector2
 
 from platformer.config.physics import TERMINAL_VELOCITY
-from platformer.config.player import JUMP_FORCE, PLAYER_SIZE
+from platformer.config.player import JUMP_FORCE, PLAYER_SIZE, PLAYER_SPEED
 
 
 @dataclass
@@ -14,3 +14,4 @@ class Player:
     max_fall_speed: float = TERMINAL_VELOCITY
     is_grounded: bool = False
     jump_force: float = JUMP_FORCE
+    speed: float = PLAYER_SPEED
