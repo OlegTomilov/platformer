@@ -50,7 +50,7 @@ def test_stays_grounded_on_next_frame(player, platform):
     player.position.y += player.velocity.y * 0.016
     resolve_vertical(player, [platform])
 
-    assert player.position.y == pytest.approx(140.0)
+    assert player.position.y == pytest.approx(platform.position.y - player.size[1])
     assert player.velocity.y == 0.0
     assert player.is_grounded is True
 
