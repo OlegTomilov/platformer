@@ -6,7 +6,9 @@ from platformer.model.platform import Platform
 from platformer.model.player import Player
 from platformer.systems.input import build_intent
 from platformer.systems.player import update_player
-from platformer.view.renderer import draw_platform, draw_player
+from platformer.view.loader import load_entity
+from platformer.view.player_view import PlayerView
+from platformer.view.renderer import draw_platform
 
 
 def main() -> None:
@@ -17,8 +19,9 @@ def main() -> None:
     pygame.display.set_caption(SCREEN_TITLE)
     clock = pygame.time.Clock()
     player = Player(position=Vector2(SCREEN_WIDTH/2, -5))
+    player_view = PlayerView(load_entity("player"), debug=True)
     platform = Platform(position=Vector2(SCREEN_WIDTH/2, SCREEN_HEIGHT*0.75))
-    wall = Platform(position=Vector2(SCREEN_WIDTH - 100, SCREEN_HEIGHT * 0.5), size = (40.0, 200.0))
+    wall = Platform(position=Vector2(SCREEN_WIDTH - 150, SCREEN_HEIGHT * 0.7), size = (40.0, 200.0))
     running = True
     while running:
         dt = clock.tick(FPS) / 1000.0
@@ -35,7 +38,8 @@ def main() -> None:
         screen.fill((0, 0, 0))
         draw_platform(screen, platform)
         draw_platform(screen, wall)
-        draw_player(screen, player)
+        player_view.update(dt, player)
+        player_view.draw(screen, player)
         pygame.display.flip()
 
     pygame.quit()

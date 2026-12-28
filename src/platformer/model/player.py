@@ -15,3 +15,4 @@ class Player:
     is_grounded: bool = False
     jump_force: float = JUMP_FORCE
     speed: float = PLAYER_SPEED
+    facing: int = 1

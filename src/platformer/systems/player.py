@@ -8,5 +8,13 @@ from platformer.systems.physics import apply_horizontal, apply_jump, step_physic
 
 def update_player(player: Player, solids: Sequence[Collidable], dt: float, intent: Intent) -> None:
     apply_jump(player, intent.jump)
+    update_facing(player, intent.move_x)
     apply_horizontal(player, intent.move_x)
     step_physics(player, solids, dt)
+
+def update_facing(player: Player, move_x: float) -> None:
+    if move_x > 0:
+        player.facing = 1
+    elif move_x < 0:
+        player.facing = -1
+        

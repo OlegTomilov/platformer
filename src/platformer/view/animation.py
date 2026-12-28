@@ -14,9 +14,9 @@ class Animation:
 
     def __post_init__(self) -> None:
         if not self.frames:
-            raise ValueError("frames must not be empty")
+            raise ValueError("Массив спрайтов не должен быть пустым")
         if self.fps <= 0:
-            raise ValueError("fps must be positive")
+            raise ValueError("fps должен быть положительным")
 
     def update(self, dt:float) -> None:
         if dt <= 0:
