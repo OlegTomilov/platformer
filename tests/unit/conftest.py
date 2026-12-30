@@ -16,3 +16,4 @@ def platform():
 @pytest.fixture
 def wall():
     return Platform(position=Vector2(0, 0), size=(40.0, 200.0))
+

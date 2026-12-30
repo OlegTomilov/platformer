@@ -11,6 +11,9 @@ class PlayerView:
         self.debug = debug
 
     def _select_state(self, player: Player) -> str:
+        if player.attack_timer > 0:
+            return "attack"
+        
         if not player.is_grounded:
             return "jump"
 

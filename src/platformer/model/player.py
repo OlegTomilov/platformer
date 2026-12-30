@@ -16,3 +16,4 @@ class Player:
     jump_force: float = JUMP_FORCE
     speed: float = PLAYER_SPEED
     facing: int = 1
+    attack_timer: float = 0.0

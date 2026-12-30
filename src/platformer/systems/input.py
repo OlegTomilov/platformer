@@ -9,11 +9,13 @@ from pygame.event import Event
 class Intent: 
     jump: bool = False
     move_x: float = 0.0
+    attack: bool = False
 
 def build_intent(events: Sequence[Event]) -> Intent:
     keys = pygame.key.get_pressed()
     move_x = 0.0
     jump = False
+    attack = any(e.type == pygame.KEYDOWN and e.key == pygame.K_e for e in events)
 
     for event in events:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
@@ -25,6 +27,6 @@ def build_intent(events: Sequence[Event]) -> Intent:
         move_x += 1.0
             
 
-    return Intent(jump=jump, move_x=move_x)
+    return Intent(jump=jump, move_x=move_x, attack=attack)
 
     
